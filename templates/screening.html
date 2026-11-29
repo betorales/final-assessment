@@ -96,7 +96,9 @@ Screening
                <span class="status status--rejected">Rejected</span>
                {% endif %}
                {% if r.reason %}
-               <span class="reason">{{ r.reason }}</span>
+               {% for rbreak in r.reason.split("; ") %}
+               <span class="reason">{{ rbreak }}</span>
+               {% endfor %}
                {% endif %}
              </div>
            </td>

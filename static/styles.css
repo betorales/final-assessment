@@ -1231,6 +1231,8 @@ a.chip[aria-current="true"]:hover {
   .results-table th,
   .results-table td { display: table-cell; }
 
+  .results-table td { text-align: center; }
+
   .results-table tbody tr {
     display: table-row;
     padding: 0;
@@ -1241,7 +1243,7 @@ a.chip[aria-current="true"]:hover {
     padding: var(--space-2) var(--space-3);
     background: var(--surface-sunken);
     border-bottom: var(--bw-hairline) solid var(--border-hairline);
-    text-align: left;
+    text-align: center;
     font-size: 12px;
     line-height: 16px;
     font-weight: 600;
@@ -1261,6 +1263,8 @@ a.chip[aria-current="true"]:hover {
     padding: var(--space-2) var(--space-3);
     vertical-align: middle;
   }
+
+  .result{width: fit-content;}
 
   .col-num { text-align: right; }
 
