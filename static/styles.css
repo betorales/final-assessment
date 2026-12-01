@@ -21,6 +21,7 @@
      12  Statuses, violations and alerts
      13a Listing table
      13b Results table and its card reflow
+     13c Users table
      14  Detail panel
      15  Batch progress
      16  Messages and empty states
@@ -1291,6 +1292,153 @@ a.chip[aria-current="true"]:hover {
 .table-scroll { overflow-x: auto; }
 @media (min-width: 890px) {
   .table-scroll > .results-table { min-width: 890px; }
+}
+
+
+/* ============================================================================
+   13c USERS TABLE
+   Same look as the results table: labelled cards on small screens, a table
+   with a sunken header from 1200px.
+   ========================================================================= */
+
+/* Inside a card, the card already draws the box: the wrapper doesn't repeat it. */
+.card > .table-wrapper {
+  border: 0;
+  border-radius: 0;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* --- Card mode (base, up to 889px) --- */
+
+.users-table,
+.users-table thead,
+.users-table tbody,
+.users-table tr,
+.users-table th,
+.users-table td { display: block; }
+
+.users-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.users-table tbody tr {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-bottom: var(--bw-hairline) solid var(--border-divider);
+}
+.users-table tbody tr:last-child { border-bottom: 0; }
+
+/* Name, email and actions take the whole row; the rest go two by two. */
+.users-table .cell-title,
+.users-table td[data-label="Email"],
+.users-table .cell-actions { grid-column: 1 / -1; }
+
+.users-table .cell-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+/* In card mode, each value is labelled with its column. */
+.users-table td[data-label]::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.users-table td[data-label] {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left; /* also over the global .col-num, active from 890px */
+  overflow-wrap: anywhere;
+}
+
+.users-table .row-inactive .cell-title,
+.users-table .row-inactive td[data-label] { color: var(--ink-muted); }
+
+/* --- Table mode (from 1200px) --- */
+
+/* Its seven columns with whole words need about 1120px, plus the container
+   padding and the card border. Below that it stays in card mode. */
+@media (min-width: 1200px) {
+  .users-table { display: table; }
+  .users-table thead {
+    display: table-header-group;
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+  }
+  .users-table tbody { display: table-row-group; }
+  .users-table tr { display: table-row; }
+  .users-table th,
+  .users-table td { display: table-cell; }
+
+  .users-table td { text-align: center; }
+
+  .users-table tbody tr {
+    display: table-row;
+    padding: 0;
+    border-bottom: var(--bw-hairline) solid var(--border-divider);
+  }
+
+  .users-table th {
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface-sunken);
+    border-bottom: var(--bw-hairline) solid var(--border-hairline);
+    text-align: center;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+  .users-table td {
+    padding: var(--space-2) var(--space-3);
+    vertical-align: middle;
+  }
+
+  .users-table td[data-label]::before { content: none; }
+  .users-table td[data-label] {
+    padding: var(--space-2) var(--space-3);
+    background: transparent;
+    border-radius: 0;
+    text-align: center;
+  }
+
+  /* Card mode breaks anywhere so nothing overflows the card; a table cell
+     that does that gets squeezed letter by letter ("cu/ra/to/r").
+     Here words stay whole and the badges stay on one line. */
+  .users-table .cell-title,
+  .users-table td[data-label] { overflow-wrap: normal; }
+  .users-table .role-badge,
+  .users-table .data { white-space: nowrap; }
+
+  .users-table td > time { white-space: nowrap; }
+
+  .users-table .cell-actions { width: 1%; white-space: nowrap; }
+  .users-table .row-actions { flex-wrap: nowrap; justify-content: center; }
 }
 
 

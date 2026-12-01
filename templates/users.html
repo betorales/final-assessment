@@ -35,48 +35,52 @@ Users
        <input id="q" name="q" type="search" value="{{ q or '' }}" placeholder="Search name or email">
      </form>
    </div>
- 
+   
    {% if pagination.items %}
-   <table class="table" role="table" aria-labelledby="history-title">
-     <thead role="rowgroup">
-       <tr role="row">
-         <th role="columnheader" scope="col">Name</th>
-         <th role="columnheader" scope="col">Email</th>
-         <th role="columnheader" scope="col">Institution</th>
-         <th role="columnheader" scope="col" class="col-num">Role</th>
-         <th role="columnheader" scope="col" class="col-num">Status</th>
-         <th role="columnheader" scope="col">Joined</th>
-         <th role="columnheader" scope="col">Actions</th>
-       </tr>
-     </thead>
-     <tbody role="rowgroup">
-       {% for u in pagination.items %}
-       <tr role="row" {% if not u.is_active %} class="row-inactive"{% endif %}>
-         <td role="cell" class="cell-title">{{ u.name }} {% if u.id == current_user.id %}(You) {% endif %}</td>
-         <td role="cell" data-label="Email">{{ u.email }}</td>
-         <td role="cell" data-label="Institution">{{ u.institution or "-" }}</td>
-         <td role="cell" class="col-num" data-label="Role"><span class="data role-badge">{{ u.role.name }}</span></td>
-         <td role="cell" class="col-num" data-label="Status" ><span class="data">{{ "Active" if u.is_active else "Inactive" }}</span></td>
-         <td role="cell" data-label="Joined">
-           <time datetime="{{ u.created_at.isoformat() }}">{{ u.created_at.strftime('%d %b %Y, %H:%M') }}</time>
-         </td>
-         <td role="cell" class="cell-actions">
-           <div class="row-actions">
-             <form method="post" action="{{ url_for('toggle_user', id=u.id) }}">
-              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <button type="submit" class="button">{{ "Deactivate" if u.is_active else "Activate" }}<span class="sr-only"> {{ u.name }}</span></button>
-              </form>
-              <form method="post" action="{{ url_for('change_role', id=u.id) }}">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button type="submit" class="button">{{ "Make researcher" if u.role.name=="curator" else "Make curator" }}<span class="sr-only"> {{ u.role.name }}</span></button>
-               </form>
-           </div>
-         </td>
-       </tr>
-       {% endfor %}
-     </tbody>
-   </table>
- 
+   <div class="table-wrapper">
+    <div class="table-scroll">
+      <table class="users-table" role="table" aria-labelledby="users-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Name</th>
+            <th role="columnheader" scope="col">Email</th>
+            <th role="columnheader" scope="col">Institution</th>
+            <th role="columnheader" scope="col" class="col-num">Role</th>
+            <th role="columnheader" scope="col" class="col-num">Status</th>
+            <th role="columnheader" scope="col">Joined</th>
+            <th role="columnheader" scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {% for u in pagination.items %}
+          <tr role="row" {% if not u.is_active %} class="row-inactive"{% endif %}>
+            <td role="cell" class="cell-title">{{ u.name }} {% if u.id == current_user.id %}(You) {% endif %}</td>
+            <td role="cell" data-label="Email">{{ u.email }}</td>
+            <td role="cell" data-label="Institution">{{ u.institution or "-" }}</td>
+            <td role="cell" class="col-num" data-label="Role"><span class="data role-badge">{{ u.role.name }}</span></td>
+            <td role="cell" class="col-num" data-label="Status" ><span class="data">{{ "Active" if u.is_active else "Inactive" }}</span></td>
+            <td role="cell" data-label="Joined">
+              <time datetime="{{ u.created_at.isoformat() }}">{{ u.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+            </td>
+            <td role="cell" class="cell-actions">
+              <div class="row-actions">
+                <form method="post" action="{{ url_for('toggle_user', id=u.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="button">{{ "Deactivate" if u.is_active else "Activate" }}<span class="sr-only"> {{ u.name }}</span></button>
+                  </form>
+                  <form method="post" action="{{ url_for('change_role', id=u.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="button">{{ "Make researcher" if u.role.name=="curator" else "Make curator" }}<span class="sr-only"> {{ u.role.name }}</span></button>
+                  </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
    <div class="card-footer">
      <span>Showing {{ pagination.items|length }} of {{ pagination.total }}</span>
      {{ pagination_nav(pagination, 'users', q=q) }}
