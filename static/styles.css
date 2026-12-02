@@ -333,10 +333,10 @@ summary { min-height: var(--touch-target); }
   flex: none;
 }
 
+/* Below 768px the links live in the Menu button (.nav-menu). */
 .main-nav {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
-  gap: var(--space-1);
   flex: 1 1 auto;
 }
 
@@ -417,8 +417,59 @@ summary { min-height: var(--touch-target); }
 
 .user-button .role { font-size: 12px; color: var(--ink-muted); }
 
+/* --- Menu button (up to 767px) ---
+   A <details> opens and closes without JavaScript: the summary is the
+   button and the panel drops below it. */
+/* Auto margins on both sides: the same space to the logo and to the user
+   button. (The exact screen centre looked off, since the logo is much
+   narrower than the user button.) */
+.nav-menu {
+  position: relative;
+  margin-inline: auto;
+}
+
+/* The summary stays a plain block (no marker in any browser) and the inner
+   .button is the flex box: Safari doesn't always let a summary be one. */
+.nav-toggle {
+  display: block;
+  list-style: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.nav-toggle::-webkit-details-marker { display: none; }
+.nav-toggle > .button { display: flex; }
+.nav-menu[open] > .nav-toggle > .button { background: var(--surface-selected); }
+
+.nav-toggle .icon-close,
+.nav-menu[open] > .nav-toggle .icon-open { display: none; }
+.nav-menu[open] > .nav-toggle .icon-close { display: block; }
+
+.nav-menu-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: var(--space-2);
+  background: var(--surface-raised);
+  border: var(--bw-hairline) solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+}
+.nav-menu-panel > .nav-link { border-radius: var(--radius-md); }
+.nav-menu-panel > .nav-link:hover { background: var(--surface-sunken); }
+.nav-menu-panel > .nav-link[aria-current="page"] {
+  background: var(--surface-selected);
+  text-decoration: none;
+}
+
 @media (min-width: 768px){
   .user-button > .identity span:first-child{display: initial;}
+  .main-nav{display: flex; gap: var(--space-1);}
+  .nav-menu{display: none;}
 }
 
 /* ============================================================================

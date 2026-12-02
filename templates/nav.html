@@ -1,8 +1,29 @@
-<nav class="main-nav">
+{# ------ The links are written once and placed twice: in the bar from 768px and in the
+   Menu button below that. A closed <details> doesn't render what it holds, so CSS alone
+   can't bring these links back on larger screens from inside it. ------ #}
+{% macro nav_links() %}
     <a href="{{url_for('libraries')}}" class="nav-link">Libraries</a>
     <a href="{{url_for('filter_settings')}}" class="nav-link">Filter settings</a>
     <a href="{{url_for('screenings')}}" class="nav-link">Screenings</a>
     {% if is_curator %}
     <a href="{{url_for('alerts')}}" class="nav-link">Alerts</a>
     {% endif %}
+{% endmacro %}
+
+<nav class="main-nav">
+{{ nav_links() }}
 </nav>
+
+<details class="nav-menu">
+    {# ------ The button look goes on the inner span: Safari doesn't always let a <summary> be a flex container ------ #}
+    <summary class="nav-toggle">
+        <span class="button">
+            <svg class="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+            Menu
+        </span>
+    </summary>
+    <nav class="nav-menu-panel">
+    {{ nav_links() }}
+    </nav>
+</details>
