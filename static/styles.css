@@ -310,7 +310,7 @@ summary { min-height: var(--touch-target); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-6);
+  /* gap: var(--space-2) var(--space-6); */
   min-height: 64px;
   padding-block: var(--space-2);
 }
@@ -339,6 +339,7 @@ summary { min-height: var(--touch-target); }
   gap: var(--space-1);
   flex: 1 1 auto;
 }
+
 .nav-link {
   display: flex;
   align-items: center;
@@ -346,6 +347,7 @@ summary { min-height: var(--touch-target); }
   color: var(--ink-secondary);
   text-decoration: none;
 }
+
 .nav-link:hover { color: var(--ink-primary); }
 .nav-link[aria-current="page"] {
   color: var(--ink-primary);
@@ -410,8 +412,14 @@ summary { min-height: var(--touch-target); }
   align-items: flex-start;
   line-height: 1.2;
 }
+
+.user-button > .identity span:first-child{display: none;}
+
 .user-button .role { font-size: 12px; color: var(--ink-muted); }
 
+@media (min-width: 768px){
+  .user-button > .identity span:first-child{display: initial;}
+}
 
 /* ============================================================================
    06  BUTTONS

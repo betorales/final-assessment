@@ -14,7 +14,10 @@
     <header class="site-header">
         <div class="container">
             <a href="{{url_for('libraries')}}" class="brand">
-                <img src="{{url_for('static',filename='logo-horizontal.svg')}}" alt="" class="brand-logo">
+                <picture>
+                    <source media="(max-width: 767px)" srcset="{{url_for('static',filename='logo-mobile.svg')}}">
+                    <img src="{{url_for('static',filename='logo-horizontal.svg')}}" alt="Chemotriage logo" class="brand-logo">
+                </picture>
             </a>
             {% block nav %}
             {% endblock %}
