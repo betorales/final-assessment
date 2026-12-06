@@ -513,6 +513,9 @@ OFFICIAL_PROFILES = [
     dict(id=7, name="CNS penetration", mw_max=400, logp_min=2, logp_max=4,
          hbd_max=3, hba_max=7, tpsa_max=90, rotb_max=8,
          allowed_violations=0, apply_alerts=True),
+    dict(id=8, name="Egan filter", mw_max=None, logp_min=None, logp_max=5.88,
+         hbd_max=None, hba_max=None, tpsa_max=131.6, rotb_max=None,
+         allowed_violations=0, apply_alerts=False),
 ]
 
 # ------ Upload official profiles as table ------
