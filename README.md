@@ -71,6 +71,11 @@ Una aclaración que me importa, porque es la que me permite dormir tranquilo: **
 
 ### Stack
 
+> [!IMPORTANT]
+> **Estado:** la versión entregada para evaluación está en el tag `v1.0-assessment`.
+> Ahora el proyecto está en mejora continua en la rama `mejoras` (rediseño de tablas,
+> nuevos perfiles de filtro como Egan y otros ajustes). `main` es lo que está desplegado.
+
 | Capa | Tecnología |
 |---|---|
 | Backend | Flask + Jinja2 |
